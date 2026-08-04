@@ -1,3 +1,5 @@
+한국어 | [English](README.en.md)
+
 # gpt-review-plugin
 
 push 전(pre)과 PR 오픈 시(post), 두 단계로 코드를 자동 리뷰하는 Claude Code 플러그인입니다.
