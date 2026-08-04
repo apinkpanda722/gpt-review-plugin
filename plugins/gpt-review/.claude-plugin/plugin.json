@@ -1,0 +1,12 @@
+{
+  "name": "gpt-review",
+  "displayName": "GPT Review",
+  "description": "push 전 로컬 diff를 Claude로 게이트 리뷰(FAIL 시 push 차단)하고, PR 오픈 시 GitHub Actions에서 GPT가 리뷰 코멘트를 다는 두 단계 리뷰 체계를 세션 시작 시 프로젝트에 자동 설치",
+  "version": "0.1.0",
+  "author": {
+    "name": "apinkpanda722"
+  },
+  "homepage": "https://github.com/apinkpanda722/gpt-review-plugin",
+  "repository": "https://github.com/apinkpanda722/gpt-review-plugin",
+  "license": "MIT"
+}

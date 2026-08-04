@@ -1,0 +1,14 @@
+{
+  "name": "gpt-review-plugin",
+  "owner": {
+    "name": "apinkpanda722"
+  },
+  "description": "push 전 로컬 diff 게이트 리뷰 + PR GPT 리뷰 workflow를 프로젝트에 자동 설치하는 마켓플레이스",
+  "plugins": [
+    {
+      "name": "gpt-review",
+      "source": "./plugins/gpt-review",
+      "description": "pre-push 게이트 리뷰 훅 + PR GPT 리뷰 workflow 자동 설치"
+    }
+  ]
+}

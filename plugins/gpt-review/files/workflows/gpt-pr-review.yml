@@ -1,0 +1,41 @@
+name: GPT PR Review
+
+on:
+  # pull_request_target 워크플로우는 PR 브랜치가 아니라 base 브랜치(main)에 있는
+  # 정의를 기준으로 실행된다. 이 트리거 자체를 바꾸는 변경은 먼저 main에 머지한
+  # 뒤에야 실제 트리거 여부를 검증할 수 있다.
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write # risk:* 라벨 부착(라벨은 issues API)
+
+jobs:
+  review:
+    # 지금은 같은 레포 브랜치에서 올린 PR만 리뷰 (fork PR 지원은 범위 밖).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      # pull_request_target이라 기본적으로 base(main) ref를 체크아웃한다.
+      # PR head의 ref를 명시적으로 넘기지 말 것 — 시크릿을 쥔 채로 PR이 수정한
+      # npm 스크립트/리뷰 스크립트가 실행되는 걸 막기 위함(diff 자체는 스크립트가 API로 조회).
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: GPT review
+        run: node .github/scripts/gpt-review.mjs
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # 본인 계정에서 접근 가능한 모델 ID로 교체하세요 (예: gpt-5.6-terra, gpt-5-mini 등)
+          OPENAI_MODEL: gpt-5.6-terra
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
